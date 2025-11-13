@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="ChowHouse offers authentic Nigerian cuisine in Lagos, including Jollof, Egusi, Suya, and more. Book your table today!" />
+  <title>ChowHouse — Authentic Nigerian Food</title>
+
+  <style>
+    /* Import modern fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@300;400&display=swap');
+
+    :root {
+      --bg: #0a0a0a; /* Darker, richer background */
+      --card: #1a1a1a; /* Slightly lighter card for contrast */
+      --muted: #d1d1d1; /* Softer muted text */
+      --accent1: #ffb300; /* Vibrant yellow-orange */
+      --accent2: #ff3c00; /* Bolder orange-red */
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--accent1);
+      font-weight: 700;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+
+    .brand:hover { color: var(--accent2); }
+
+    .brand .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 800;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    nav.desktop {
+      margin-left: auto;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav.desktop a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    nav.desktop a:hover {
+      color: var(--accent1);
+      transform: translateY(-2px);
+    }
+
+    .btn-reserve {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #111;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-reserve:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 174, 0, 0.4);
+    }
+
+    .nav-toggle {
+      margin-left: auto;
+      display: none;
+      background: transparent;
+      border: 0;
+      padding: 10px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .nav-toggle:hover { color: var(--accent1); }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: none;
+      background: rgba(0, 0, 0, 0.95);
+      padding: 100px 24px 30px;
+      overflow-y: auto;
+    }
+
+    .mobile-nav.open { display: block; }
+
+    .mobile-nav .links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .mobile-nav a {
+      color: #fff;
+      font-size: 1.4rem;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+
+    .mobile-nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent1);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      height: 80vh;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80") center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+    }
+
+    .hero .inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      color: var(--accent1);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    p.lead {
+      color: #eee;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+    }
+
+    .hero .cta {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #111;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 174, 0, 0.4);
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      color: var(--accent1);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 28px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(4, 1fr); /* Updated for 4 items */
+    }
+
+    .card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: slideUp 0.5s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(255, 174, 0, 0.3);
+    }
+
+    .card .image-container {
+      position: relative;
+      width: 100%;
+      height: 280px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card .image-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.1));
+      z-index: 1;
+    }
+
+    .card .body {
+      position: relative;
+      z-index: 2; /* Ensure text is above gradient */
+      padding: 20px;
+      background: var(--card);
+      color: #fff;
+    }
+
+    .card h3 {
+      color: var(--accent1); /* Yellow for titles */
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: #fff; /* White for descriptions */
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--muted); /* Light color for price */
+      margin-top: 8px;
+      font-size: 1.1rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .card .actions {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .card .actions .btn-reserve {
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 48px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), var(--bg));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    footer div {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      max-width: 960px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      nav.desktop { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { height: 60vh; }
+      .hero .inner { padding: 20px; }
+      h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+      p.lead { font-size: 1rem; }
+      .section { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a class="brand" href="#top">
+      <span class="logo">CH</span>
+      <span>ChowHouse</span>
+    </a>
+    <nav class="desktop">
+      <a href="#menu">Menu</a>
+      <a href="#specials">Specials</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-reserve" href="#reservation">Reservation</a>
+    </nav>
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div id="mobileNav" class="mobile-nav">
+    <nav class="links">
+      <a href="#menu">Menu</a>
+      <a href="#specials">Specials</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-reserve" href="#reservation">Reservation</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="top">
+      <div class="inner">
+        <h1>Experience the Bold Flavours of Nigeria</h1>
+        <p class="lead">Jollof, Egusi, Suya and more — crafted fresh daily at ChowHouse.</p>
+        <a class="cta" href="#menu">Explore Menu</a>
+      </div>
+    </section>
+
+    <!-- Specials -->
+    <section id="specials" class="section">
+      <h2>Today's Specials</h2>
+      <div class="grid" id="menu">
+        <article class="card">
+          <div class="image-container">
+            <img src="jollof.png" alt="Jollof Rice & Chicken" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>Jollof Rice & Chicken</h3>
+            <p>Smoky jollof served with grilled chicken and plantain.</p>
+            <div class="actions"><a class="btn-reserve" href="#">Order Now</a></div>
+          </div>
+          <div class="price">₦3,500</div>
+        </article>
+
+        <article class="card">
+          <div class="image-container">
+            <img src="egusi.png" alt="Egusi Soup" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>Pounded Yam & Egusi</h3>
+            <p>Creamy egusi with assorted meats and rich palm oil.</p>
+            <div class="actions"><a class="btn-reserve" href="#">Order Now</a></div>
+          </div>
+          <div class="price">₦4,500</div>
+        </article>
+
+        <article class="card">
+          <div class="image-container">
+            <img src="suya.png" alt="Suya Skewers" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>Suya Skewers</h3>
+            <p>Spicy dry-rub suya grilled to perfection.</p>
+            <div class="actions"><a class="btn-reserve" href="#">Order Now</a></div>
+          </div>
+          <div class="price">₦2,500</div>
+        </article>
+
+        <article class="card">
+          <div class="image-container">
+            <img src="peppersoup.jpg" alt="Pepper Soup" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>Spicy Pepper Soup</h3>
+            <p>Fiery pepper soup with goat meat and aromatic spices.</p>
+            <div class="actions"><a class="btn-reserve" href="#">Order Now</a></div>
+          </div>
+          <div class="price">₦3,000</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h2>About ChowHouse</h2>
+      <p>At ChowHouse, we celebrate the heart and soul of Nigerian cuisine, bringing the vibrant flavors and rich traditions of our homeland to your table. Nestled in the bustling heart of Victoria Island, Lagos, ChowHouse is more than a restaurant—it’s a culinary journey that honors Nigeria’s diverse food culture. From the smoky allure of Jollof Rice to the soul-warming depth of Egusi Soup and the fiery kick of Suya Skewers, every dish is crafted with fresh, locally sourced ingredients and time-honored recipes passed down through generations.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Email: contact@chowhouse.ng • Phone: +234 800 123 4567</p>
+      <p>Address: 42 Food Street, Victoria Island, Lagos, Nigeria</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; ChowHouse — 2025 • All rights reserved</div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    navToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+    document.querySelectorAll('#mobileNav a').forEach(a => {
+      a.addEventListener('click', () => mobileNav.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>

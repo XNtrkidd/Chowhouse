@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Order Jollof Rice & Chicken at ChowHouse. Customize your order with size, quantity, and optional coupons for fast delivery in Lagos!" />
+  <title>ChowHouse — Order Jollof Rice & Chicken</title>
+
+  <style>
+    /* Import modern fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@300;400&display=swap');
+
+    :root {
+      --bg: #0a0a0a;
+      --card: #1a1a1a;
+      --muted: #d1d1d1;
+      --accent1: #ffb300;
+      --accent2: #ff3c00;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--accent1);
+      font-weight: 700;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+
+    .brand:hover { color: var(--accent2); }
+
+    .brand .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 800;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent1);
+      transform: translateY(-2px);
+    }
+
+    .btn-reserve {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #111;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-reserve:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 174, 0, 0.4);
+    }
+
+    /* Item Section */
+    .section {
+      padding: 40px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 600px;
+      /* Main background image */
+      background: var(--bg) url('jollof.png') center/cover no-repeat fixed;
+      /* Fallback: Use an online image for testing if jollof.png fails */
+      /* background: var(--bg) url('https://images.unsplash.com/photo-1625220195960-4f9e9e9e1b36?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed; */
+      z-index: 1;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px); /* Safari support */
+      z-index: 2;
+    }
+
+    .section h2 {
+      color: var(--accent1);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 28px;
+      text-align: center;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 3;
+    }
+
+    .item-container {
+      position: relative;
+      z-index: 3;
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(26, 26, 26, 0.9); /* Semi-transparent card */
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      animation: slideUp 0.5s ease-in-out;
+    }
+
+    .item-image {
+      display: none; /* Hidden on desktop */
+    }
+
+    .item-details h3 {
+      color: var(--accent1);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .item-details p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: var(--accent1);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .rating span {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--muted);
+    }
+
+    .eta {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Order Form */
+    .order-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .order-form label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .order-form select,
+    .order-form input[type="number"],
+    .order-form input[type="text"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--muted);
+      background: var(--card);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .order-form select:focus,
+    .order-form input:focus {
+      outline: none;
+      border-color: var(--accent1);
+      box-shadow: 0 0 5px rgba(255, 179, 0, 0.5);
+    }
+
+    .order-form input[type="number"] {
+      width: 100px;
+      text-align: center;
+    }
+
+    .order-form input[type="text"]::placeholder {
+      color: #aaa;
+    }
+
+    .order-form button {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #111;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .order-form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 174, 0, 0.4);
+    }
+
+    /* Cart Summary */
+    .cart-summary {
+      background: rgba(26, 26, 26, 0.9);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 40px;
+      box-shadow: var(--shadow);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    .cart-summary h3 {
+      color: var(--accent1);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .cart-summary ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .cart-summary li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      color: #eee;
+    }
+
+    .cart-summary .total {
+      font-weight: 700;
+      color: var(--accent1);
+      border-top: 1px solid var(--muted);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .cart-summary .checkout-btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #111;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cart-summary .checkout-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 174, 0, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 48px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), var(--bg));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    footer div {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      max-width: 960px;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive: Mobile fallback */
+    @media (max-width: 700px) {
+      .section {
+        background: var(--bg); /* Remove background image on mobile */
+        min-height: auto;
+      }
+      .section::before {
+        display: none; /* Remove blur overlay */
+      }
+      .item-container {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+      }
+      .item-image {
+        display: block; /* Show image on mobile */
+        position: relative;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .item-image img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+      }
+      .item-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1));
+      }
+      .item-details {
+        padding: 20px;
+      }
+      .order-form input[type="number"] {
+        width: 80px;
+      }
+      .section {
+        padding: 30px 20px;
+      }
+      nav {
+        display: none; /* Hide nav on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a class="brand" href="index.html#top">
+      <span class="logo">CH</span>
+      <span>ChowHouse</span>
+    </a>
+    <nav>
+      <a href="index.html#menu">Menu</a>
+      <a href="index.html#specials">Specials</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn-reserve" href="index.html#reservation">Reservation</a>
+    </nav>
+  </header>
+
+  <!-- Item Details and Order Form -->
+  <main>
+    <section id="order-item" class="section">
+      <h2>Order Jollof Rice & Chicken</h2>
+      <div class="item-container">
+        <div class="item-image">
+          <img src="jollof.png" alt="Jollof Rice & Chicken" loading="lazy">
+        </div>
+        <div class="item-details">
+          <h3>Jollof Rice & Chicken</h3>
+          <p>Smoky jollof served with succulent grilled chicken and sweet plantain, crafted with authentic Nigerian spices.</p>
+          <div class="rating">
+            ★★★★☆ <span>4.5/5 (120 reviews)</span>
+          </div>
+          <div class="eta">Estimated Arrival: 30–45 minutes</div>
+          <form class="order-form" id="order-form">
+            <label for="size">Size</label>
+            <select id="size" name="size" aria-label="Select portion size">
+              <option value="small" data-price="2500">Small (₦2,500)</option>
+              <option value="medium" data-price="3500" selected>Medium (₦3,500)</option>
+              <option value="large" data-price="5000">Large (₦5,000)</option>
+            </select>
+            <label for="quantity">Number of Dishes</label>
+            <input type="number" id="quantity" name="quantity" min="1" value="1" aria-label="Number of dishes">
+            <label for="coupon">Coupon Code (Optional)</label>
+            <input type="text" id="coupon" name="coupon" placeholder="Enter coupon code" aria-label="Coupon code">
+            <button type="submit">Add to Cart</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <h3>Your Cart</h3>
+        <ul id="cart-items"></ul>
+        <div class="total" id="cart-total">Total: ₦0</div>
+        <a href="#checkout" class="checkout-btn">Proceed to Checkout</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; ChowHouse — 2025 • All rights reserved</div>
+  </footer>
+
+  <script>
+    // Cart functionality
+    const cartItems = [];
+    const cartItemsList = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const orderForm = document.getElementById('order-form');
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sizeSelect = document.getElementById('size');
+      const size = sizeSelect.value;
+      const price = parseInt(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
+      const quantity = parseInt(document.getElementById('quantity').value);
+      const coupon = document.getElementById('coupon').value.toUpperCase().trim();
+      let discount = 0;
+
+      // Coupon logic (optional: 10% off for "CHOW10")
+      if (coupon === 'CHOW10') {
+        discount = 0.1;
+      }
+
+      const itemName = `Jollof Rice & Chicken (${size})`;
+      const itemTotal = price * quantity * (1 - discount);
+
+      // Add to cart
+      const existingItem = cartItems.find(item => item.name === itemName && item.coupon === coupon);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+        existingItem.total += itemTotal;
+      } else {
+        cartItems.push({ name: itemName, price, quantity, total: itemTotal, coupon });
+      }
+
+      // Update cart display
+      updateCart();
+    });
+
+    function updateCart() {
+      cartItemsList.innerHTML = '';
+      let total = 0;
+
+      cartItems.forEach(item => {
+        const li = document.createElement('li');
+        const couponText = item.coupon ? ` (Coupon: ${item.coupon})` : '';
+        li.textContent = `${item.name} (x${item.quantity}) - ₦${item.total.toLocaleString()}${couponText}`;
+        cartItemsList.appendChild(li);
+        total += item.total;
+      });
+
+      cartTotal.textContent = `Total: ₦${total.toLocaleString()}`;
+    }
+  </script>
+</body>
+</html>
